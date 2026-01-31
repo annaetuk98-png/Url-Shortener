@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>URL Shortener</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      margin-top: 100px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      width: 400px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>MongoDB URL Shortener</h2>
+    <input id="urlInput" placeholder="Enter long URL" />
+    <button onclick="shorten()">Shorten</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    async function shorten() {
+      const url = document.getElementById("urlInput").value;
+
+      const res = await fetch("/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      });
+
+      const data = await res.json();
+      document.getElementById("result").innerHTML =
+        `<a href="${data.short_url}" target="_blank">${data.short_url}</a>`;
+    }
+  </script>
+
+</body>
+</html>
